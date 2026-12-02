@@ -1,0 +1,72 @@
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+      - data/raw/car_MSRP_cleaned.csv
+      - src/data_ingestion.py
+    outs:
+      - data/ingested/car_price.csv
+
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+      - data/ingested/car_price.csv
+      - src/data_preprocessing.py
+    params:
+      - test_size
+      - random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - src/feature_engineering.py
+    outs:
+      - data/processed/X_train.csv
+      - data/processed/X_test.csv
+      - data/processed/y_train.csv
+      - data/processed/y_test.csv
+
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+      - data/processed/X_train.csv
+      - data/processed/y_train.csv
+      - src/model_building.py
+    params:
+      - experiment_name
+      - random_state
+      - cv_folds
+      - n_trials
+      - selection
+      - measurement
+    outs:
+      - models/model.pkl
+      - models/KNN.pkl
+      - models/DecisionTree.pkl
+      - models/SVR.pkl
+      - models/RandomForest.pkl
+      - models/GradientBoosting.pkl
+      - reports/model_selection.json
+      - reports/model_comparison.csv
+      - reports/model_comparison.md
+
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+      - data/processed/X_test.csv
+      - data/processed/y_test.csv
+      - models/model.pkl
+      - reports/model_selection.json
+      - src/model_evaluation.py
+    params:
+      - experiment_name
+    metrics:
+      - reports/metrics.json:
+          cache: false
+    outs:
+      - reports/evaluation_details.json

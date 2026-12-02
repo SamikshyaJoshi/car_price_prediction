@@ -1,0 +1,181 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/car_MSRP_cleaned.csv
+      hash: md5
+      md5: 901a370ba07af110e2139688c8dda163
+      size: 1469832
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: b34dd36358be5975417e19ff410ebdff
+      size: 1478
+    outs:
+    - path: data/ingested/car_price.csv
+      hash: md5
+      md5: 44e8dc22c86e029fec518640ef6b6b5b
+      size: 1481032
+  data_preprocessing:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/ingested/car_price.csv
+      hash: md5
+      md5: 44e8dc22c86e029fec518640ef6b6b5b
+      size: 1481032
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: e580f8f93106152956dcf97d2cdd0370
+      size: 2281
+    params:
+      params.yaml:
+        random_state: 42
+        test_size: 0.3
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: c535f7b97407e9fe5c0b28aa54820008
+      size: 444000
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d9ab9b12588c02dacfe950e2c39d1a8e
+      size: 1037221
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: c535f7b97407e9fe5c0b28aa54820008
+      size: 444000
+    - path: data/processed/train.csv
+      hash: md5
+      md5: d9ab9b12588c02dacfe950e2c39d1a8e
+      size: 1037221
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: 55eafa7a60091a71e307e5817d8405c7
+      size: 1799
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: cceda26150c340d4e9440424a6f1460e
+      size: 424102
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: eac15f98fdd3464745bcf5bce27631c6
+      size: 990635
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 43bcce11a817f6f04db5792ec0bec1c9
+      size: 65773
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 9024980d18b31d28462e47a395268e30
+      size: 153311
+  model_building:
+    cmd: python src/model_building.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: eac15f98fdd3464745bcf5bce27631c6
+      size: 990635
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 9024980d18b31d28462e47a395268e30
+      size: 153311
+    - path: src/model_building.py
+      hash: md5
+      md5: 588324f15b909138e94ae0680faf9a03
+      size: 20711
+    params:
+      params.yaml:
+        cv_folds: 5
+        experiment_name: CAR_PRICE_PL_RUNS
+        measurement:
+          training_time_repeats: 3
+          prediction_n_samples: 50
+          prediction_repeats: 5
+        n_trials: 20
+        random_state: 42
+        selection:
+          max_r2_gap_pct: 10.0
+          r2_tolerance_pct: 1.5
+          gap_penalty_in_search: true
+          gap_penalty_weight: 1.0
+          fallback_if_none_eligible: smallest_gap
+          weights:
+            model_size_mb: 0.3
+            training_time_seconds: 0.3
+            prediction_time_ms: 0.4
+    outs:
+    - path: models/DecisionTree.pkl
+      hash: md5
+      md5: b5117664127983824d6f00ba2abfdf91
+      size: 144739
+    - path: models/GradientBoosting.pkl
+      hash: md5
+      md5: 0657594df32de6469b7ac9d86183c786
+      size: 713093
+    - path: models/KNN.pkl
+      hash: md5
+      md5: a0c729f3db60e35e39508dfc83714c93
+      size: 65802102
+    - path: models/RandomForest.pkl
+      hash: md5
+      md5: 581bb8ebbf5bd4b573d6139181d2ec65
+      size: 13990154
+    - path: models/SVR.pkl
+      hash: md5
+      md5: 78218202e61fef9ea5bc07481e4a8788
+      size: 31012150
+    - path: models/model.pkl
+      hash: md5
+      md5: b5117664127983824d6f00ba2abfdf91
+      size: 144739
+    - path: reports/model_comparison.csv
+      hash: md5
+      md5: 1df4e4817e6ef306f3806ae82fde4dc9
+      size: 469
+    - path: reports/model_comparison.md
+      hash: md5
+      md5: 447fb9a9c41ac734f88ae36441208232
+      size: 681
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 06c615c1d9c8ac8feb452ca151df296e
+      size: 5203
+  model_evaluation:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: cceda26150c340d4e9440424a6f1460e
+      size: 424102
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 43bcce11a817f6f04db5792ec0bec1c9
+      size: 65773
+    - path: models/model.pkl
+      hash: md5
+      md5: b5117664127983824d6f00ba2abfdf91
+      size: 144739
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 06c615c1d9c8ac8feb452ca151df296e
+      size: 5203
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: 6d1e8c8e2a55326d4852f97d0804e53f
+      size: 6365
+    params:
+      params.yaml:
+        experiment_name: CAR_PRICE_PL_RUNS
+    outs:
+    - path: reports/evaluation_details.json
+      hash: md5
+      md5: 34b47d2f079a2ef77e8ff1996c280d1a
+      size: 4373
+    - path: reports/metrics.json
+      hash: md5
+      md5: 330a9e27027742afb4b82587066a94ee
+      size: 585

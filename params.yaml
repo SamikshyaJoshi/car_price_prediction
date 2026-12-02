@@ -1,0 +1,21 @@
+experiment_name: "CAR_PRICE_PL_RUNS"
+test_size: 0.3
+random_state: 42
+cv_folds: 5
+n_trials: 20
+
+selection:
+  max_r2_gap_pct: 10.0
+  r2_tolerance_pct: 1.5
+  gap_penalty_in_search: true
+  gap_penalty_weight: 1.0
+  fallback_if_none_eligible: "smallest_gap"
+  weights:
+    model_size_mb: 0.3
+    training_time_seconds: 0.3
+    prediction_time_ms: 0.4
+
+measurement:
+  training_time_repeats: 3
+  prediction_n_samples: 50
+  prediction_repeats: 5

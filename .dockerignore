@@ -1,0 +1,16 @@
+myenv/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.git/
+.gitignore
+.dvc/cache/
+mlruns/
+mlflow.db
+logs/
+.vscode/
+.idea/
+*.log
