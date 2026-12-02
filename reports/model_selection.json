@@ -1,0 +1,140 @@
+{
+    "KNN": {
+        "best_params": {
+            "scaler_type": "standard",
+            "n_neighbors": 3,
+            "weights": "distance",
+            "p": 2
+        },
+        "model_size_mb": 62.753774642944336,
+        "training_time_seconds": 0.09758390000206418,
+        "prediction_time_ms": 28.248486000011326,
+        "training_r2_pct": 99.8179826116167,
+        "validation_r2_pct": 96.1383625588218,
+        "r2_gap_pct": 3.6796200527949026,
+        "search_time_seconds": 958.0567121505737,
+        "model_path": "models/KNN.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_r2_tolerance"
+    },
+    "DecisionTree": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "criterion": "friedman_mse",
+            "max_depth": 20,
+            "min_samples_split": 14,
+            "min_samples_leaf": 1,
+            "max_features": null
+        },
+        "model_size_mb": 0.13803386688232422,
+        "training_time_seconds": 0.6411049999987881,
+        "prediction_time_ms": 9.221610000022338,
+        "training_r2_pct": 99.23215623809448,
+        "validation_r2_pct": 98.36644867777471,
+        "r2_gap_pct": 0.8657075603197626,
+        "search_time_seconds": 85.07633399963379,
+        "model_path": "models/DecisionTree.pkl",
+        "eligible": true,
+        "selection_cost": 0.0850837344445689,
+        "status": "champion",
+        "finalist_rank": 1
+    },
+    "SVR": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "kernel": "poly",
+            "C": 7.8302365849159115,
+            "epsilon": 0.07143668658637224,
+            "gamma": "scale",
+            "degree": 2
+        },
+        "model_size_mb": 29.575490951538086,
+        "training_time_seconds": 17.1466356000019,
+        "prediction_time_ms": 6.455281999951694,
+        "training_r2_pct": 99.244058610009,
+        "validation_r2_pct": 96.09099003772664,
+        "r2_gap_pct": 3.153068572282365,
+        "search_time_seconds": 5084.301689386368,
+        "model_path": "models/SVR.pkl",
+        "eligible": true,
+        "status": "eligible_but_below_r2_tolerance"
+    },
+    "RandomForest": {
+        "best_params": {
+            "scaler_type": "standard",
+            "n_estimators": 100,
+            "max_depth": 26,
+            "min_samples_split": 10,
+            "min_samples_leaf": 1,
+            "max_features": 1.0,
+            "bootstrap": true
+        },
+        "model_size_mb": 13.342050552368164,
+        "training_time_seconds": 12.781061299996509,
+        "prediction_time_ms": 25.339574000099674,
+        "training_r2_pct": 94.35294603072494,
+        "validation_r2_pct": 98.78576803417151,
+        "r2_gap_pct": -4.432822003446574,
+        "search_time_seconds": 1169.8530585765839,
+        "model_path": "models/RandomForest.pkl",
+        "eligible": true,
+        "selection_cost": 0.7865110144060621,
+        "status": "finalist_runner_up",
+        "finalist_rank": 3
+    },
+    "GradientBoosting": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "n_estimators": 100,
+            "learning_rate": 0.28691395365453726,
+            "max_depth": 8,
+            "min_samples_split": 5,
+            "min_samples_leaf": 1,
+            "max_features": null,
+            "subsample": 0.8856351733429728
+        },
+        "model_size_mb": 0.680058479309082,
+        "training_time_seconds": 42.739639100000204,
+        "prediction_time_ms": 4.866876000014599,
+        "training_r2_pct": 99.55171959665255,
+        "validation_r2_pct": 98.97526263538057,
+        "r2_gap_pct": 0.5764569612719725,
+        "search_time_seconds": 2653.4881913661957,
+        "model_path": "models/GradientBoosting.pkl",
+        "eligible": true,
+        "selection_cost": 0.3123149938084196,
+        "status": "finalist_runner_up",
+        "finalist_rank": 2
+    },
+    "champion": {
+        "model_name": "DecisionTree",
+        "best_cv_r2": 0.9836644867777471,
+        "display_name": "Decision Tree",
+        "criteria": {
+            "model_size_mb": 0.13803386688232422,
+            "training_time_seconds": 0.6411049999987881,
+            "prediction_time_ms": 9.221610000022338,
+            "training_r2_pct": 99.23215623809448,
+            "validation_r2_pct": 98.36644867777471,
+            "r2_gap_pct": 0.8657075603197626
+        },
+        "explanation": "Decision Tree selected: passed gap rule (< 10.0%); 3 finalist(s) within 1.5 pp of best validation R2 (98.98%); lowest weighted size/train-time/predict-time cost."
+    },
+    "champion_model_path": "models/model.pkl",
+    "selection_policy": {
+        "max_r2_gap_pct (strictly below)": 10.0,
+        "r2_tolerance_pct": 1.5,
+        "weights": {
+            "model_size_mb": 0.3,
+            "training_time_seconds": 0.3,
+            "prediction_time_ms": 0.4
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "DecisionTree",
+            "GradientBoosting",
+            "RandomForest"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    }
+}

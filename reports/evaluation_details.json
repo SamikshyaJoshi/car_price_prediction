@@ -1,0 +1,110 @@
+{
+    "champion_model": "DecisionTree",
+    "selection_basis": "automated multi-criteria selection: R2 gap strictly below 10.0%, then highest validation R2 (within tolerance), then smaller model size, lower training time and lower prediction time",
+    "selection_explanation": "Decision Tree selected: passed gap rule (< 10.0%); 3 finalist(s) within 1.5 pp of best validation R2 (98.98%); lowest weighted size/train-time/predict-time cost.",
+    "selection_policy": {
+        "max_r2_gap_pct (strictly below)": 10.0,
+        "r2_tolerance_pct": 1.5,
+        "weights": {
+            "model_size_mb": 0.3,
+            "training_time_seconds": 0.3,
+            "prediction_time_ms": 0.4
+        },
+        "fallback_used": false,
+        "finalist_ranking": [
+            "DecisionTree",
+            "GradientBoosting",
+            "RandomForest"
+        ],
+        "selection_data": "training data only (CV validation); test set untouched"
+    },
+    "selection_comparison": {
+        "KNN": {
+            "model_size_mb": 62.753774642944336,
+            "training_time_seconds": 0.09758390000206418,
+            "prediction_time_ms": 28.248486000011326,
+            "training_r2_pct": 99.8179826116167,
+            "validation_r2_pct": 96.1383625588218,
+            "r2_gap_pct": 3.6796200527949026,
+            "eligible": true,
+            "status": "eligible_but_below_r2_tolerance"
+        },
+        "DecisionTree": {
+            "model_size_mb": 0.13803386688232422,
+            "training_time_seconds": 0.6411049999987881,
+            "prediction_time_ms": 9.221610000022338,
+            "training_r2_pct": 99.23215623809448,
+            "validation_r2_pct": 98.36644867777471,
+            "r2_gap_pct": 0.8657075603197626,
+            "eligible": true,
+            "status": "champion"
+        },
+        "SVR": {
+            "model_size_mb": 29.575490951538086,
+            "training_time_seconds": 17.1466356000019,
+            "prediction_time_ms": 6.455281999951694,
+            "training_r2_pct": 99.244058610009,
+            "validation_r2_pct": 96.09099003772664,
+            "r2_gap_pct": 3.153068572282365,
+            "eligible": true,
+            "status": "eligible_but_below_r2_tolerance"
+        },
+        "RandomForest": {
+            "model_size_mb": 13.342050552368164,
+            "training_time_seconds": 12.781061299996509,
+            "prediction_time_ms": 25.339574000099674,
+            "training_r2_pct": 94.35294603072494,
+            "validation_r2_pct": 98.78576803417151,
+            "r2_gap_pct": -4.432822003446574,
+            "eligible": true,
+            "status": "finalist_runner_up"
+        },
+        "GradientBoosting": {
+            "model_size_mb": 0.680058479309082,
+            "training_time_seconds": 42.739639100000204,
+            "prediction_time_ms": 4.866876000014599,
+            "training_r2_pct": 99.55171959665255,
+            "validation_r2_pct": 98.97526263538057,
+            "r2_gap_pct": 0.5764569612719725,
+            "eligible": true,
+            "status": "finalist_runner_up"
+        }
+    },
+    "all_models_test_metrics": {
+        "KNN": {
+            "r2": 0.9581252242883184,
+            "log_r2": 0.970623999437623,
+            "rmse": 13083.904111843514,
+            "mae": 3753.296033334908,
+            "mape": 0.10865363004505815
+        },
+        "DecisionTree": {
+            "r2": 0.961914619013505,
+            "log_r2": 0.9877503335043217,
+            "rmse": 12477.864289840541,
+            "mae": 3883.0006405914855,
+            "mape": 0.08287344803017341
+        },
+        "SVR": {
+            "r2": 0.9567497588054489,
+            "log_r2": 0.9711676549030217,
+            "rmse": 13297.05216660807,
+            "mae": 3571.6114848623342,
+            "mape": 0.1021238317536954
+        },
+        "RandomForest": {
+            "r2": 0.8319023430287926,
+            "log_r2": 0.9908570685849495,
+            "rmse": 26214.521553830222,
+            "mae": 3763.684298960596,
+            "mape": 0.07286484584480138
+        },
+        "GradientBoosting": {
+            "r2": 0.9714591315322972,
+            "log_r2": 0.9918358412785586,
+            "rmse": 10801.764330357637,
+            "mae": 3202.792666710329,
+            "mape": 0.07096686479603946
+        }
+    }
+}
